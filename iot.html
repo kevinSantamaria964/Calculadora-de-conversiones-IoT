@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo IoT</title>
+  <link rel="stylesheet" href="conversion.css">
+  <link rel="icon" href="https://th.bing.com/th/id/ODF.aONQL7IAouVd0bf18TqtjA?w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2" type="image/png">
+  <style>
+    /* Estilos adicionales para el grid de tarjetas */
+    .modules {
+      margin-top: 100px;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .tarjeta {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border: 2px solid #000;
+      transition: all 0.3s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .tarjeta h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .tarjeta p {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .tarjeta ul {
+      text-align: left;
+      margin-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .tarjeta ul li {
+      margin-bottom: 12px;
+    }
+
+    .btn-led {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .btn-led button {
+      width: 100%;
+    }
+
+    .btn-led p {
+      text-align: center;
+      font-weight: 600;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f2f2f7;
+      border-radius: 12px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .btn-container {
+      margin-top: 15px;
+    }
+
+    /* Tarjeta destacada (hero) */
+    .tarjeta-hero {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: linear-gradient(135deg, #a6ff00 0%, #7ed321 100%);
+      color: #000;
+    }
+
+    .tarjeta-hero h1 {
+      font-size: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas Background -->
+  <canvas id="shaderCanvas"></canvas>
+
+  <!-- Barra de navegación -->
+  <header class="nav">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo">
+      <a href="index.html">Inicio</a>
+      <a href="#">Módulos</a>
+      <a href="#">Ayuda</a>
+    </div>
+    <button class="btn-green">Inicio</button>
+  </header>
+
+  <!-- Sección principal -->
+  <section class="modules">
+    
+    <!-- Tarjeta Hero -->
+    <div class="grid-container">
+      <div class="tarjeta tarjeta-hero">
+        <h1>🔌 Módulo IoT</h1>
+        <p>
+          Conecta tu <b>ESP32</b> con una red local o plataforma web mediante protocolos modernos de comunicación IoT.  
+          Controla dispositivos, lee sensores y visualiza datos en tiempo real desde tu navegador.
+        </p>
+      </div>
+    </div>
+
+    <!-- Grid de tarjetas -->
+    <div class="grid-container">
+      
+      <!-- Tarjeta: ¿Qué es IoT? -->
+      <div class="tarjeta">
+        <h2>🌐 ¿Qué es IoT?</h2>
+        <p>
+          <b>IoT (Internet of Things)</b> es una red de objetos físicos conectados a Internet que recopilan y comparten datos para automatizar tareas y tomar decisiones inteligentes.
+        </p>
+      </div>
+
+      <!-- Tarjeta: MQTT -->
+      <div class="tarjeta">
+        <h2>📡 MQTT</h2>
+        <p>
+          Protocolo ligero ideal para enviar datos en tiempo real entre dispositivos. Usa un servidor <i>broker</i> para gestionar mensajes de forma eficiente.
+        </p>
+      </div>
+
+      <!-- Tarjeta: HTTPS -->
+      <div class="tarjeta">
+        <h2>🔒 HTTPS</h2>
+        <p>
+          Protocolo seguro que permite comunicación directa entre el ESP32 y un servidor web mediante peticiones cifradas y autenticadas.
+        </p>
+      </div>
+
+    </div>
+      <!-- Tarjeta: Configuración -->
+      <div class="tarjeta">
+        <h2>⚙️ Conectar a ESP-32</h2>
+        <p>Establece conexión directa con tu dispositivo ESP32 en la red local.</p>
+
+        <div class="btn-container">
+          <button class="btn-black" onclick="conectar()">Conectar Ahora</button>
+        </div>
+      </div>
+
+      
+    
+
+    </div>
+
+  </section>
+
+  <footer>
+    &copy; 2025 Módulo IoT — Conexión local con ESP32
+  </footer>
+
+  <!-- Fondo animado azul -->
+  <script>
+    const canvas = document.getElementById('shaderCanvas');
+    const gl = canvas.getContext('webgl2');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const vertexShaderSource = `#version 300 es
+      precision highp float;
+      in vec2 position;
+      out vec2 vUv;
+      void main() {
+        vUv = position * 0.5 + 0.5;
+        gl_Position = vec4(position, 0.0, 1.0);
+      }`;
+      
+    const fragmentShaderSource = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 fragColor;
+      uniform vec2 resolution;
+      uniform float time;
+      vec3 background() {
+        vec2 p = (vUv - 0.5) * 2.0;
+        float len = length(p);
+        float wave = sin(10.0 * len - time) * 0.5 + 0.5;
+        vec3 color = mix(vec3(0.1,0.3,0.6), vec3(0.42,0.76,1.0), wave);
+        return color;
+      }
+      void main() {
+        fragColor = vec4(background(), 1.0);
+      }`;
+
+    function createShader(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    }
+
+    const vShader = createShader(gl.VERTEX_SHADER, vertexShaderSource);
+    const fShader = createShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+    const program = gl.createProgram();
+    gl.attachShader(program, vShader);
+    gl.attachShader(program, fShader);
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 1, -1, -1, 1, 1, 1, 1, -1, -1, 1, -1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const timeLoc = gl.getUniformLocation(program, 'time');
+    const start = Date.now();
+    function render() {
+      const time = (Date.now() - start) * 0.001;
+      gl.uniform1f(timeLoc, time);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+
+  <!-- Conexión y control LED -->
+  <script>
+    const espIP = "http://10.50.38.191";
+
+    function conectar() {
+      alert("Conectando al ESP32...");
+      setTimeout(() => {
+        window.location.href = espIP;
+      }, 1500);
+    }
+
+    async function ledControl(action) {
+      try {
+        const res = await fetch(`${espIP}/led/${action}`, { method: 'POST' });
+        const json = await res.json();
+        document.getElementById('estadoLed').innerText = 'Estado: ' + json.state;
+      } catch {
+        document.getElementById('estadoLed').innerText = 'Error: Sin conexión';
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

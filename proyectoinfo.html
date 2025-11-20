@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acerca del Proyecto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="info.css">
+    <link rel="icon" href="https://th.bing.com/th/id/ODF.aONQL7IAouVd0bf18TqtjA?w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2" type="image/png">
+ 
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo">
+      <a href="index.html">Inicio</a>
+      <a href="proyectoinfo.html">Acerca del Proyecto</a>
+    </div>
+    <button class="btn-green" id="btnInicio">Inicio</button>
+  </header>
+
+  <!-- Fondo con formas decorativas (fijo) -->
+  <div class="hero">
+    <div class="shape shape-green-1"></div>
+    <div class="shape shape-green-2"></div>
+    <div class="shape shape-orange"></div>
+    <div class="shape shape-pink"></div>
+    <div class="character"></div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <div class="content">
+      <div class="badge">
+        <span class="badge-icon">📡</span>
+        <span class="badge-text">Comunicación de Datos</span>
+      </div>
+      
+      <h1>Acerca de la creación del proyecto</h1>
+      
+      <div class="description-card">
+        <p>
+          Proyecto académico del curso <strong>Comunicación de Datos</strong> (Universidad de Cundinamarca — Grupo 602).
+          Diseñamos una herramienta práctica que integra lectura de sensores (ESP32), conversores de unidades y visualización web,
+          pensada para estudiantes y profesionales que quieren experimentar con datos reales de IoT.
+        </p>
+        <p>
+          Objetivos principales: <strong>medir</strong> señales con hardware real, <strong>convertir</strong> unidades con precisión,
+          y <strong>visualizar</strong> resultados en una interfaz moderna y accesible.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSICIÓN DE FLECHAS -->
+  <div class="arrow-transition">
+    <!-- Fila superior: izquierda a derecha -->
+    <div class="arrow-row top">
+      <div class="arrow-shape blue"></div>
+      <div class="arrow-shape yellow"></div>
+      <div class="arrow-shape orange"></div>
+      <div class="arrow-shape blue"></div>
+      <div class="arrow-shape yellow"></div>
+      <div class="arrow-shape orange"></div>
+      <div class="arrow-shape blue"></div>
+      <div class="arrow-shape yellow"></div>
+      <div class="arrow-shape orange"></div>
+      <div class="arrow-shape blue"></div>
+      <div class="arrow-shape yellow"></div>
+      <div class="arrow-shape orange"></div>
+    </div>
+    <!-- Fila inferior: derecha a izquierda -->
+    <div class="arrow-row bottom">
+      <div class="arrow-shape green"></div>
+      <div class="arrow-shape coral"></div>
+      <div class="arrow-shape orange"></div>
+      <div class="arrow-shape green"></div>
+      <div class="arrow-shape coral"></div>
+      <div class="arrow-shape orange"></div>
+      <div class="arrow-shape green"></div>
+      <div class="arrow-shape coral"></div>
+      <div class="arrow-shape orange"></div>
+      <div class="arrow-shape green"></div>
+      <div class="arrow-shape coral"></div>
+      <div class="arrow-shape orange"></div>
+    </div>
+  </div>
+
+  <!-- TARJETAS INFORMATIVAS -->
+  <section class="info-cards">
+    <!-- Objetivo del Proyecto -->
+    <div class="info-card">
+      <span class="card-icon">🎯</span>
+      <h3 class="card-title">Objetivo del Proyecto</h3>
+      <div class="card-content">
+        <ul>
+          <li>Facilitar la medición de señales eléctricas con hardware real.</li>
+          <li>Permitir la conversión precisa entre diferentes unidades (W, dBW, dBm, mW).</li>
+          <li>Presentar los resultados de forma clara y moderna en una interfaz web.</li>
+          <li>Fomentar el aprendizaje práctico de los conceptos de IoT y comunicación de datos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tecnologías Utilizadas -->
+    <div class="info-card">
+      <span class="card-icon">💻</span>
+      <h3 class="card-title">Tecnologías Utilizadas</h3>
+      <div class="card-content">
+        <h4>🔹 Hardware:</h4>
+        <ul>
+          <li>Microcontrolador ESP32 para adquisición de datos.</li>
+          <li>Sensores de lectura analógica y digital.</li>
+        </ul>
+        <h4>🔹 Software y Lenguajes:</h4>
+        <ul>
+          <li>HTML5 y CSS3 → diseño y estructura visual de la plataforma.</li>
+          <li>JavaScript → interactividad, cálculos y comunicación con el servidor.</li>
+          <li>C++ (Arduino IDE) → programación del ESP32 y manejo de sensores.</li>
+          <li>PHP / Node.js (opcional según versión) → procesamiento de datos en el servidor.</li>
+        </ul>
+        <h4>🔹 Comunicación:</h4>
+        <ul>
+          <li>Conexión Wi-Fi del ESP32 para enviar datos en tiempo real.</li>
+          <li>Uso de protocolo HTTP / JSON para la transmisión y lectura de información.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Características Principales -->
+    <div class="info-card">
+      <span class="card-icon">⚙️</span>
+      <h3 class="card-title">Características Principales</h3>
+      <div class="card-content">
+        <ul>
+          <li>Interfaz moderna, responsiva y de fácil uso.</li>
+          <li>Visualización de datos reales obtenidos por sensores.</li>
+          <li>Calculadora de conversiones eléctricas y de potencia integrada.</li>
+          <li>Compatibilidad con dispositivos móviles y escritorio.</li>
+          <li>Diseño inspirado en la estética tecnológica y limpia del entorno IoT.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Botón Inicio
+    document.getElementById('btnInicio').addEventListener('click', function() {
+      window.location.href = 'index.html';
+    });
+
+    // Animación de flechas al hacer scroll
+    const arrowTransition = document.querySelector('.arrow-transition');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.classList.remove('hidden');
+        } else {
+          entry.target.classList.remove('visible');
+          entry.target.classList.add('hidden');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    if (arrowTransition) {
+      observer.observe(arrowTransition);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+

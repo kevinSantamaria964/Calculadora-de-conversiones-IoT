@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicación de Datos - Integrantes</title>
+  <link rel="icon" href="https://th.bing.com/th/id/ODF.aONQL7IAouVd0bf18TqtjA?w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+    
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ff6624;
+      margin: 0;
+      padding: 0;
+      color: #000;
+      overflow-x: hidden;
+    }
+
+    /* === SECCIÓN HERO === */
+.hero {
+  text-align: center;
+  padding-top: 140px; /* 🔹 sube un poco el título */
+  padding-bottom: 60px;
+}
+
+
+.hero h1 {
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 0.9;
+  color: #000;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.hero .subtitle {
+  font-size: 1.1rem;       /* 🔹 antes 1.5rem → más pequeño */
+  font-weight: 500;
+  color: #000000;
+  display: inline-block;
+  padding: 6px 16px;       /* 🔹 menos relleno lateral y vertical */
+  border-radius: 15px;     /* 🔹 más compacto */
+}
+
+
+
+    /* === HEADER ESTILO FLOTANTE GRIS ELEGANTE === */
+.nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(50, 50, 50, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.8rem;
+  width: fit-content;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+/* === ENLACES === */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-left a {
+  color: #eaeaea;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.nav-left a:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.3);
+}
+
+/* === LOGO === */
+.logo {
+  width: 24px;
+  height: 24px;
+}
+
+/* === BOTÓN "INICIO" === */
+.btn-green {
+  background: #a6ff00;
+  color: #000;
+  font-weight: 700;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 8px rgba(255,255,255,0.3);
+}
+
+    header {
+      text-align: center;
+      padding: 40px 20px 10px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 7rem;
+      font-weight: 900;
+      line-height: 0.9;
+      text-align: center;
+      color: #000;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 5px;
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .question {
+  background: #000;
+  color: #fff;
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 50px;
+  opacity: 0;
+  transform: translateX(-80px); /* 🔹 entra desde la izquierda */
+  transition: all 0.8s ease;
+}
+
+.answer {
+  background: #fff;
+  color: #000;
+  padding: 25px 30px;
+  border-radius: 20px;
+  margin-top: 15px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 90%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border: 3px solid #000;
+  opacity: 0;
+  transform: translateX(80px); /* 🔹 entra desde la derecha */
+  transition: all 0.8s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateX(0); /* 🔹 vuelve a su lugar */
+}
+
+
+    footer {
+      text-align: center;
+      color: #fff;
+      font-weight: 500;
+      margin-top: 80px;
+      padding-bottom: 30px;
+    }
+
+    .logo {
+      display: inline-block;
+      border: 2px solid #000;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      text-align: center;
+      line-height: 28px;
+      font-weight: 700;
+      margin-left: 10px;
+    }
+
+    /* === SCROLLBAR PERSONALIZADA === */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ff6b3a;
+  border-radius: 10px;
+  border: 2px solid #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #ff8a5a;
+}
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 3.8rem;
+      }
+    }
+    /* === FLECHA ABAJO === */
+.arrow-down {
+  font-size: 2rem;
+  color: #000;
+  margin-top: 15px;
+  animation: bounce 1.6s infinite;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.arrow-down:hover {
+  color: #fff;
+}
+
+/* Animación tipo rebote */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(8px);
+  }
+  60% {
+    transform: translateY(4px);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- HEADER DE NAVEGACIÓN -->
+<header class="nav">
+  <div class="nav-left">
+    <img src="logo.png" alt="Logo" class="logo">
+    <a href="index.html">Inicio</a>
+    <a href="proyectoinfo.html">Acerca del Proyecto</a>
+  </div>
+  <button class="btn-green" id="btnInicio">Inicio</button>
+</header>
+
+<!-- SECCIÓN HERO -->
+<section class="hero">
+  <h1>Integrantes<br>del Proyecto</h1>
+  <p class="subtitle">Tú preguntas, nosotros respondemos</p>
+  <div class="arrow-down">&#x25BC;</div> <!-- 🔽 Flecha abajo -->
+</section>
+
+
+
+  <div class="container">
+
+    <div class="question">¿Quiénes son los integrantes?</div>
+    <div class="answer">
+      <ul>
+        <li>Kevin Andres Santamaría</li>
+        <li>Jhonatan Santiago López</li>
+        <li>Yair Sebastián Mora Angulo</li>
+      </ul>
+    </div>
+
+    <div class="question">¿Quién es el docente del proyecto?</div>
+    <div class="answer">
+      <ul>
+        <li>John Monzaide Alvarez Cely</li>
+      </ul>
+    </div>
+
+    <div class="question">¿Cuál es la universidad del proyecto?</div>
+    <div class="answer">
+      <ul>
+        <li>Universidad de Cundinamarca sede Facatativa</li>
+      </ul>
+    </div>
+
+    <div class="question">¿Cuál es el nombre del curso?</div>
+    <div class="answer">
+      El curso es <strong>Comunicación de Datos</strong>, un espacio académico donde se estudian los fundamentos, protocolos y tecnologías que permiten la transmisión eficiente y segura de la información.
+    </div>
+
+    <div class="question">¿A qué grupo pertenece este proyecto?</div>
+    <div class="answer">
+      Este trabajo pertenece al grupo <strong>602</strong>, correspondiente al semestre 2025.
+    </div>
+
+    <div class="question">¿En qué año se realizó el proyecto?</div>
+    <div class="answer">
+      Este proyecto fue realizado durante el año <strong>2025</strong> como parte del trabajo académico del curso.
+    </div>
+
+    <div class="question">¿Cuál es el propósito del proyecto?</div>
+    <div class="answer">
+      Desarrollar una página informativa y funcional que refleje los conocimientos adquiridos en comunicación de datos, aplicando conceptos de diseño web, interactividad y experiencia de usuario.
+    </div>
+  </div>
+
+  <footer>
+    Comunicación de Datos - Grupo 602 © 2025
+    <div class="logo">N</div>
+  </footer>
+
+  <script>
+  const elements = document.querySelectorAll('.question, .answer');
+
+  function showElements() {
+    const trigger = window.innerHeight * 0.85;
+    elements.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < trigger) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  // 🔁 Reinicia la animación cuando vuelves arriba
+  function resetAnimations() {
+    if (window.scrollY === 0) {
+      elements.forEach(el => el.classList.remove('visible'));
+      setTimeout(showElements, 100);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    showElements();
+    resetAnimations();
+  });
+
+  window.addEventListener('load', showElements);
+</script>
+
+</body>
+</html>
+
+
+
+
+

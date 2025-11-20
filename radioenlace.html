@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cálculo de Radioenlace</title>
+  <link rel="stylesheet" href="conversion.css"> <!-- Usando tu CSS existente -->
+  <link rel="icon" href="https://th.bing.com/th/id/ODF.aONQL7IAouVd0bf18TqtjA?w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2" type="image/png">
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Outfit', sans-serif;">
+
+  <!-- Canvas Background -->
+  <canvas id="shaderCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="nav">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo">
+      <a href="index.html">Inicio</a>
+      <a href="#">Acerca del Proyecto</a>
+    </div>
+    <button class="btn-green" id="btnInicio">Inicio</button>
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL -->
+  <main class="modules">
+    <section class="tarjeta">
+      <div class="lado-izquierdo">
+        <h1>Cálculo de Radioenlace</h1>
+        <p>Calcula la pérdida en espacio libre y la potencia recibida estimada de tu enlace.</p>
+      </div>
+
+      <div class="lado-derecho">
+        <h2>📶 Parámetros del Enlace</h2>
+
+        <div class="input-group">
+          <label for="ptx">⚡ Potencia transmisor (dBm)</label>
+          <input type="number" id="ptx" placeholder="Ejemplo: 20">
+        </div>
+
+        <div class="input-group">
+          <label for="gtx">📤 Ganancia antena TX (dBi)</label>
+          <input type="number" id="gtx" placeholder="Ejemplo: 15">
+        </div>
+
+        <div class="input-group">
+          <label for="grx">📥 Ganancia antena RX (dBi)</label>
+          <input type="number" id="grx" placeholder="Ejemplo: 15">
+        </div>
+
+        <div class="input-group">
+          <label for="dist">📏 Distancia (km)</label>
+          <input type="number" id="dist" placeholder="Ejemplo: 2">
+        </div>
+
+        <div class="input-group">
+          <label for="freq">📡 Frecuencia (GHz)</label>
+          <input type="number" id="freq" placeholder="Ejemplo: 2.4">
+        </div>
+
+        <!-- Botón dentro de la tarjeta -->
+        <div class="btn-container" style="margin-top:50px;">
+          <button class="btn-black" onclick="calcularRadioenlace()">Calcular</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados abajo -->
+    <div id="resultado" class="resultados-seccion" style="display: none;"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 - Desarrollado por <strong>Kevin Santamaría</strong></p>
+  </footer>
+
+  <!-- Shader Animation Script -->
+  <script>
+    const canvas = document.getElementById('shaderCanvas');
+    const gl = canvas.gl = canvas.getContext('webgl2');
+    
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    
+    window.addEventListener('resize', resize);
+    resize();
+
+    const vertexShaderSource = `#version 300 es
+        precision highp float;
+        in vec2 position;
+        out vec2 vUv;
+        out vec4 vPosition;
+        void main() {
+            vUv = position * 0.5 + 0.5;
+            vPosition = vec4(position, 0.0, 1.0);
+            gl_Position = vec4(position, 0.0, 1.0);
+        }
+    `;
+
+    const fragmentShaderSource = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        in vec4 vPosition;
+        out vec4 fragColor;
+        uniform vec2 resolution;
+        uniform float time;
+        uniform vec3 backgroundColor;
+        
+        #define PI 3.141592654
+        
+        vec2 rotate(vec2 p, float a) {
+            return vec2(p.x * cos(a) - p.y * sin(a),
+                    p.x * sin(a) + p.y * cos(a));
+        }
+        
+        float nooise(vec2 p) {
+            float n = .5 + .5 * (
+                sin(p.x * .5 + cos(p.y * 4. + .2 * cos(p.x * 2. + time * .5) + time * .3) + time * .4) * 
+                cos(p.y * .7 + sin(p.x * 3. + .3 * cos(p.y * 2. + time * .6) + time * .4) + time * .7)
+            );
+            return n;
+        }
+        
+        vec3 background() {
+            vec2 p0 = vPosition.xy;
+            float aspectRatio = resolution.x / resolution.y;
+            p0.x *= aspectRatio;
+            vec2 p = rotate(p0.xy * .8, time * .05);
+            
+            float n = (nooise(p) + nooise(p * 2.) + nooise(p * 5.)) / 3.;
+            
+            n = n * sin(n * n * 23. + time * .2);
+            n = clamp(smoothstep(.3, .35, n) - smoothstep(.4, .45, n), 0., 1.);
+            
+            // Mezcla entre el color de fondo y negro según el patrón
+            return mix(backgroundColor, vec3(0.0, 0.0, 0.0), n);
+        }
+        
+        void main() {
+            fragColor = vec4(background(), 1.);
+        }
+    `;
+
+    function createShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.error(gl.getShaderInfoLog(shader));
+            gl.deleteShader(shader);
+            return null;
+        }
+        return shader;
+    }
+
+    const vertexShader = createShader(gl.VERTEX_SHADER, vertexShaderSource);
+    const fragmentShader = createShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+    }
+
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    const positions = new Float32Array([-1, 1, -1, -1, 1, 1, 1, 1, -1, -1, 1, -1]);
+    gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+    const positionLocation = gl.getAttribLocation(program, 'position');
+    const resolutionLocation = gl.getUniformLocation(program, 'resolution');
+    const timeLocation = gl.getUniformLocation(program, 'time');
+    const backgroundColorLocation = gl.getUniformLocation(program, 'backgroundColor');
+
+    gl.useProgram(program);
+    gl.enableVertexAttribArray(positionLocation);
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    // Color de fondo amarillo #fff96c (RGB normalizado)
+    const bgColor = [1.0, 0.98, 0.42];
+
+    const startTime = Date.now();
+
+    function render() {
+        const time = (Date.now() - startTime) * 0.001;
+        
+        gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+        gl.uniform1f(timeLocation, time);
+        gl.uniform3f(backgroundColorLocation, bgColor[0], bgColor[1], bgColor[2]);
+        
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        
+        requestAnimationFrame(render);
+    }
+    
+    render();
+  </script>
+
+  <!-- SCRIPT PARA CALCULAR Y BOTÓN INICIO -->
+  <script>
+    function calcularRadioenlace() {
+      const ptx = parseFloat(document.getElementById('ptx').value) || 0;
+      const gtx = parseFloat(document.getElementById('gtx').value) || 0;
+      const grx = parseFloat(document.getElementById('grx').value) || 0;
+      const d = parseFloat(document.getElementById('dist').value) || 0;
+      const f = parseFloat(document.getElementById('freq').value) || 0;
+
+      if (!ptx || !gtx || !grx || !d || !f) {
+        alert("⚠️ Ingresa todos los valores.");
+        return;
+      }
+
+      const L = 92.45 + (20 * Math.log10(d)) + (20 * Math.log10(f * 1000));
+      const prx = ptx + gtx + grx - L;
+
+      const resultDiv = document.getElementById('resultado');
+      resultDiv.innerHTML = `
+        <h2>Resultado</h2>
+        <div class="resultados-grid">
+          <div class="resultado-card">
+            📡 Pérdida en espacio libre: <span>${L.toFixed(2)} dB</span>
+          </div>
+          <div class="resultado-card">
+            📥 Potencia recibida estimada: <span>${prx.toFixed(2)} dBm</span>
+          </div>
+        </div>
+      `;
+      resultDiv.style.display = "block";
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Botón de Inicio flotante
+    document.getElementById("btnInicio").addEventListener("click", function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener("mousemove", (e) => {
+      const drop = document.createElement("div");
+      drop.className = "cursor-drop";
+      drop.style.left = e.clientX + "px";
+      drop.style.top = e.clientY + "px";
+      document.body.appendChild(drop);
+
+      // pequeñas gotas aleatorias
+      for (let i = 0; i < 3; i++) {
+        const mini = document.createElement("div");
+        mini.className = "cursor-drop";
+        mini.style.left = e.clientX + (Math.random() * 30 - 15) + "px";
+        mini.style.top = e.clientY + (Math.random() * 30 - 15) + "px";
+        const size = 15 + Math.random() * 20;
+        mini.style.width = size + "px";
+        mini.style.height = size + "px";
+        mini.style.filter = "blur(" + (10 + Math.random() * 8) + "px)";
+        document.body.appendChild(mini);
+        setTimeout(() => mini.remove(), 2000);
+      }
+
+      // onda de agua
+      if (Math.random() > 0.6) {
+        const wave = document.createElement("div");
+        wave.className = "cursor-wave";
+        wave.style.left = e.clientX + "px";
+        wave.style.top = e.clientY + "px";
+        document.body.appendChild(wave);
+        setTimeout(() => wave.remove(), 1800);
+      }
+
+      setTimeout(() => drop.remove(), 2000);
+    });
+  </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertidor de Unidades</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://th.bing.com/th/id/ODF.aONQL7IAouVd0bf18TqtjA?w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2" type="image/png">
+</head>
+<body>
+
+ <!-- Barra de navegación -->
+<header class="nav">
+  <div class="nav-left">
+    <img src="logo.png" alt="Logo" class="logo">
+    <a href="integrantes.html">Integrantes</a>
+    <a href="proyectoinfo.html">Acerca del Proyecto</a>
+  </div>
+  <button class="btn-green" id="btnInicio">Inicio</button>
+</header>
+
+<!-- SECCIÓN HERO -->
+<section class="hero">
+  <h1>Calculadora<br>de conversiones</h1>
+  <p class="subtitle">Selecciona un módulo para comenzar a realizar tus cálculos y conversiones de forma sencilla.</p>
+
+  <div class="icons">
+    <!-- 1. Conversión y Potencia -->
+    <div class="icon purple" data-target="modulo1">
+      <svg viewBox="0 0 24 24">
+        <path d="M7 2v10H2l9 10V12h5L7 2z"/>
+      </svg>
+      <span>Conversión y Potencia</span>
+    </div>
+
+    <!-- 2. Velocidad de Transmisión -->
+    <div class="icon green" data-target="modulo2">
+      <svg viewBox="0 0 24 24">
+        <path d="M2 12l4-4v3h9V8l7 4-7 4v-3H6v3z"/>
+      </svg>
+      <span>Velocidad de Transmisión</span>
+    </div>
+
+    <!-- 3. Dimensionamiento WiFi -->
+    <div class="icon orange" data-target="modulo3">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6.93-5.36a9 9 0 0 0-13.86 0l1.42 1.42a7 7 0 0 1 11.02 0l1.42-1.42zm2.83-2.83a13 13 0 0 0-19.66 0l1.42 1.42a11 11 0 0 1 16.82 0l1.42-1.42z"/>
+      </svg>
+      <span>Dimensionamiento WiFi</span>
+    </div>
+
+    <!-- 4. Cálculo de Radioenlace -->
+    <div class="icon yellow" data-target="modulo4">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3v10l8.5 4.5-1 1.73L12 15l-7.5 4.23-1-1.73L12 13V3z"/>
+      </svg>
+      <span>Cálculo de Radioenlace</span>
+    </div>
+
+    <!-- 5. IoT -->
+    <div class="icon blue" data-target="modulo5">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 0-3 19.47V22h6v-.53A10 10 0 0 0 12 2zm0 4a6 6 0 0 1 3.6 10.8L12 13l-3.6 3.8A6 6 0 0 1 12 6z"/>
+      </svg>
+      <span>IoT</span>
+    </div>
+  </div>
+</section>
+
+ <main class="modules">
+
+    <!-- Módulo 1 -->
+    <section id="modulo1" class="tarjeta purple">
+      <div class="lado-izquierdo">
+        <div class="contenido-modulo">
+          <h2>Conversión de Potencia</h2>
+          <p>Convierte entre dBW, W, dBm y mW con precisión profesional.</p>
+          <a href="conversion.html" class="btn-black">Abrir módulo</a>
+        </div>
+      </div>
+      <div class="lado-derecho">
+        <img src="Gemini_Generated_Image_93ff0h93ff0h93ff.png" alt="Potencia" class="default-img">
+        <img src="Gemini_Generated_Image_trph3etrph3etrph.png" alt="Potencia Hover" class="hover-img">
+      </div>
+    </section>
+
+    <!-- Módulo 2 -->
+    <section id="modulo2" class="tarjeta green">
+      <div class="lado-izquierdo">
+        <div class="contenido-modulo">
+          <h2>Velocidad de Red</h2>
+          <p>Convierte entre Mbps, MB/s, Kbps y Gbps.</p>
+          <a href="conversion_internet.html" class="btn-black">Abrir módulo</a>
+        </div>
+      </div>
+      <div class="lado-derecho">
+        <img src="Gemini_Generated_Image_asin3aasin3aasin.png" alt="Red" class="default-img">
+        <img src="Gemini_Generated_Image_trph3etrph3etrph.png" alt="Red Hover" class="hover-img">
+      </div>
+    </section>
+
+    <!-- Módulo 3 -->
+    <section id="modulo3" class="tarjeta orange">
+      <div class="lado-izquierdo">
+        <div class="contenido-modulo">
+          <h2>Dimensionamiento WiFi</h2>
+          <p>Calcula cobertura, canales y cantidad óptima de usuarios.</p>
+          <a href="dimensionamiento_wifi.html" class="btn-black">Abrir módulo</a>
+        </div>
+      </div>
+      <div class="lado-derecho">
+        <img src="Gemini_Generated_Image_b21ifkb21ifkb21i.png" alt="WiFi" class="default-img">
+        <img src="Gemini_Generated_Image_trph3etrph3etrph.png" alt="WiFi Hover" class="hover-img">
+      </div>
+    </section>
+
+    <!-- Módulo 4 -->
+    <section id="modulo4" class="tarjeta yellow">
+      <div class="lado-izquierdo">
+        <div class="contenido-modulo">
+          <h2>Cálculo de Radioenlace</h2>
+          <p>Verifica la potencia recibida y el margen de enlace.</p>
+          <a href="radioenlace.html" class="btn-black">Abrir módulo</a>
+        </div>
+      </div>
+      <div class="lado-derecho">
+        <img src="Gemini_Generated_Image_8u4vdy8u4vdy8u4v.png" alt="Radioenlace" class="default-img">
+        <img src="Gemini_Generated_Image_trph3etrph3etrph.png" alt="Radioenlace Hover" class="hover-img">
+      </div>
+    </section>
+
+    <!-- Módulo 5 -->
+    <section id="modulo5" class="tarjeta blue">
+      <div class="lado-izquierdo">
+        <div class="contenido-modulo">
+          <h2>Módulo IoT</h2>
+          <p>Conecta tu ESP32 al sitio web mediante MQTT o HTTPS.</p>
+          <a href="iot.html" class="btn-black">Abrir módulo</a>
+        </div>
+      </div>
+      <div class="lado-derecho">
+        <img src="Gemini_Generated_Image_bzsgx4bzsgx4bzsg.png" alt="IoT" class="default-img">
+        <img src="Gemini_Generated_Image_trph3etrph3etrph.png" alt="IoT Hover" class="hover-img">
+      </div>
+    </section>
+
+  </main>
+
+<!-- Pie de página -->
+<footer>
+  <p>© 2025 - Desarrollado por <strong>Kevin Santamaría</strong></p>
+</footer>
+
+<!-- Scripts -->
+<script>
+  // Efecto IntersectionObserver para mostrar módulos
+  const secciones = document.querySelectorAll('.tarjeta');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      } else {
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  secciones.forEach(sec => observer.observe(sec));
+</script>
+
+<script>
+  // Botón de inicio
+  document.getElementById("btnInicio").addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+<script>
+  // Texto del hero que desaparece al hacer scroll
+  const heroText = document.querySelector('.hero h1');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const maxScroll = 300;
+    let opacity = 1 - scrollY / maxScroll;
+    if (opacity < 0) opacity = 0;
+    heroText.style.opacity = opacity;
+  });
+</script>
+
+<script>
+  // Scroll suave al hacer click en los íconos
+  const icons = document.querySelectorAll('.icons .icon');
+  icons.forEach(icon => {
+    icon.style.cursor = "pointer";
+    icon.addEventListener('click', () => {
+      const targetId = icon.getAttribute('data-target');
+      const targetSection = document.getElementById(targetId);
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("mousemove", (e) => {
+    const drop = document.createElement("div");
+    drop.className = "cursor-drop";
+    drop.style.left = e.clientX + "px";
+    drop.style.top = e.clientY + "px";
+    document.body.appendChild(drop);
+
+    // pequeñas gotas aleatorias
+    for (let i = 0; i < 3; i++) {
+      const mini = document.createElement("div");
+      mini.className = "cursor-drop";
+      mini.style.left = e.clientX + (Math.random() * 30 - 15) + "px";
+      mini.style.top = e.clientY + (Math.random() * 30 - 15) + "px";
+      const size = 15 + Math.random() * 20;
+      mini.style.width = size + "px";
+      mini.style.height = size + "px";
+      mini.style.filter = "blur(" + (10 + Math.random() * 8) + "px)";
+      document.body.appendChild(mini);
+      setTimeout(() => mini.remove(), 2000);
+    }
+
+    // onda de agua
+    if (Math.random() > 0.6) {
+      const wave = document.createElement("div");
+      wave.className = "cursor-wave";
+      wave.style.left = e.clientX + "px";
+      wave.style.top = e.clientY + "px";
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 1800);
+    }
+
+    setTimeout(() => drop.remove(), 2000);
+  });
+</script>
+
+
+
+</body>
+</html>
+
+
+
+
+

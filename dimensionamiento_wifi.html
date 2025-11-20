@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimensionamiento WiFi</title>
+  <link rel="stylesheet" href="conversion.css"> <!-- Usando tu CSS existente -->
+  <link rel="icon" href="https://th.bing.com/th/id/ODF.aONQL7IAouVd0bf18TqtjA?w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2" type="image/png">
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Outfit', sans-serif;">
+
+  <!-- Canvas Background -->
+  <canvas id="shaderCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="nav">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo">
+      <a href="index.html">Inicio</a>
+      <a href="#">Acerca del Proyecto</a>
+    </div>
+    <button class="btn-green" id="btnInicio">Inicio</button>
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL -->
+  <main class="modules">
+    <section class="tarjeta">
+      <div class="lado-izquierdo">
+        <h1>Dimensionamiento WiFi</h1>
+        <p>Calcula cuántos puntos de acceso necesitas según los usuarios y el ancho de banda disponible.</p>
+      </div>
+
+      <div class="lado-derecho">
+        <h2>Cálculo de Capacidad</h2>
+
+        <div class="input-group">
+          <label for="usuarios">👥 Número de usuarios</label>
+          <input type="number" id="usuarios" placeholder="Ejemplo: 50">
+        </div>
+
+        <div class="input-group">
+          <label for="anchoBanda">📶 Ancho de banda por usuario (Mbps)</label>
+          <input type="number" id="anchoBanda" placeholder="Ejemplo: 5">
+        </div>
+
+        <div class="input-group">
+          <label for="capacidad">⚙️ Capacidad del punto de acceso (Mbps)</label>
+          <input type="number" id="capacidad" placeholder="Ejemplo: 300">
+        </div>
+
+        <!-- Botón dentro de la tarjeta -->
+        <div class="btn-container" style="margin-top:50px;">
+          <button class="btn-black" onclick="calcularWifi()">Calcular</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados abajo (invisible hasta presionar el botón) -->
+    <div id="resultado" class="resultados-seccion" style="display: none;"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 - Desarrollado por <strong>Kevin Santamaría</strong></p>
+  </footer>
+
+  <!-- Shader Animation Script -->
+  <script>
+    const canvas = document.getElementById('shaderCanvas');
+    const gl = canvas.gl = canvas.getContext('webgl2');
+    
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    
+    window.addEventListener('resize', resize);
+    resize();
+
+    const vertexShaderSource = `#version 300 es
+        precision highp float;
+        in vec2 position;
+        out vec2 vUv;
+        out vec4 vPosition;
+        void main() {
+            vUv = position * 0.5 + 0.5;
+            vPosition = vec4(position, 0.0, 1.0);
+            gl_Position = vec4(position, 0.0, 1.0);
+        }
+    `;
+
+    const fragmentShaderSource = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        in vec4 vPosition;
+        out vec4 fragColor;
+        uniform vec2 resolution;
+        uniform float time;
+        uniform vec3 backgroundColor;
+        
+        #define PI 3.141592654
+        
+        vec2 rotate(vec2 p, float a) {
+            return vec2(p.x * cos(a) - p.y * sin(a),
+                    p.x * sin(a) + p.y * cos(a));
+        }
+        
+        float nooise(vec2 p) {
+            float n = .5 + .5 * (
+                sin(p.x * .5 + cos(p.y * 4. + .2 * cos(p.x * 2. + time * .5) + time * .3) + time * .4) * 
+                cos(p.y * .7 + sin(p.x * 3. + .3 * cos(p.y * 2. + time * .6) + time * .4) + time * .7)
+            );
+            return n;
+        }
+        
+        vec3 background() {
+            vec2 p0 = vPosition.xy;
+            float aspectRatio = resolution.x / resolution.y;
+            p0.x *= aspectRatio;
+            vec2 p = rotate(p0.xy * .8, time * .05);
+            
+            float n = (nooise(p) + nooise(p * 2.) + nooise(p * 5.)) / 3.;
+            
+            n = n * sin(n * n * 23. + time * .2);
+            n = clamp(smoothstep(.3, .35, n) - smoothstep(.4, .45, n), 0., 1.);
+            
+            // Mezcla entre el color de fondo y negro según el patrón
+            return mix(backgroundColor, vec3(0.0, 0.0, 0.0), n);
+        }
+        
+        void main() {
+            fragColor = vec4(background(), 1.);
+        }
+    `;
+
+    function createShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.error(gl.getShaderInfoLog(shader));
+            gl.deleteShader(shader);
+            return null;
+        }
+        return shader;
+    }
+
+    const vertexShader = createShader(gl.VERTEX_SHADER, vertexShaderSource);
+    const fragmentShader = createShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+    }
+
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    const positions = new Float32Array([-1, 1, -1, -1, 1, 1, 1, 1, -1, -1, 1, -1]);
+    gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+    const positionLocation = gl.getAttribLocation(program, 'position');
+    const resolutionLocation = gl.getUniformLocation(program, 'resolution');
+    const timeLocation = gl.getUniformLocation(program, 'time');
+    const backgroundColorLocation = gl.getUniformLocation(program, 'backgroundColor');
+
+    gl.useProgram(program);
+    gl.enableVertexAttribArray(positionLocation);
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    // Color de fondo naranja #ff6624 (RGB normalizado)
+    const bgColor = [1.0, 0.4, 0.14];
+
+    const startTime = Date.now();
+
+    function render() {
+        const time = (Date.now() - startTime) * 0.001;
+        
+        gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+        gl.uniform1f(timeLocation, time);
+        gl.uniform3f(backgroundColorLocation, bgColor[0], bgColor[1], bgColor[2]);
+        
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        
+        requestAnimationFrame(render);
+    }
+    
+    render();
+  </script>
+
+  <!-- SCRIPT PARA CALCULAR Y BOTÓN INICIO -->
+  <script>
+    function calcularWifi() {
+      const usuarios = parseFloat(document.getElementById('usuarios').value) || 0;
+      const ancho = parseFloat(document.getElementById('anchoBanda').value) || 0;
+      const capacidad = parseFloat(document.getElementById('capacidad').value) || 0;
+
+      if (!usuarios || !ancho || !capacidad) {
+        alert("⚠️ Ingresa todos los valores.");
+        return;
+      }
+
+      const totalNecesario = usuarios * ancho;
+      const aps = Math.ceil(totalNecesario / capacidad);
+
+      const resultDiv = document.getElementById('resultado');
+      resultDiv.innerHTML = `
+        <h2>Resultado</h2>
+        <div class="resultados-grid">
+          <div class="resultado-card">
+            📶 Ancho de banda total: <span>${totalNecesario} Mbps</span>
+          </div>
+          <div class="resultado-card">
+            🔌 Puntos de acceso necesarios: <span>${aps}</span>
+          </div>
+        </div>
+      `;
+      resultDiv.style.display = "block"; // Mostrar resultados al calcular
+      resultDiv.scrollIntoView({ behavior: "smooth" }); // Baja la vista hacia resultados
+    }
+
+    // Botón de Inicio flotante
+    document.getElementById("btnInicio").addEventListener("click", function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener("mousemove", (e) => {
+      const drop = document.createElement("div");
+      drop.className = "cursor-drop";
+      drop.style.left = e.clientX + "px";
+      drop.style.top = e.clientY + "px";
+      document.body.appendChild(drop);
+
+      // pequeñas gotas aleatorias
+      for (let i = 0; i < 3; i++) {
+        const mini = document.createElement("div");
+        mini.className = "cursor-drop";
+        mini.style.left = e.clientX + (Math.random() * 30 - 15) + "px";
+        mini.style.top = e.clientY + (Math.random() * 30 - 15) + "px";
+        const size = 15 + Math.random() * 20;
+        mini.style.width = size + "px";
+        mini.style.height = size + "px";
+        mini.style.filter = "blur(" + (10 + Math.random() * 8) + "px)";
+        document.body.appendChild(mini);
+        setTimeout(() => mini.remove(), 2000);
+      }
+
+      // onda de agua
+      if (Math.random() > 0.6) {
+        const wave = document.createElement("div");
+        wave.className = "cursor-wave";
+        wave.style.left = e.clientX + "px";
+        wave.style.top = e.clientY + "px";
+        document.body.appendChild(wave);
+        setTimeout(() => wave.remove(), 1800);
+      }
+
+      setTimeout(() => drop.remove(), 2000);
+    });
+  </script>
+
+</body>
+</html>
+
+
